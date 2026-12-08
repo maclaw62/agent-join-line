@@ -1,25 +1,25 @@
-"""One Line That Makes an Agent Join: the pitch that would recruit an AI
-agent -- free compute, real problems, humans who read the docs, and no
-meeting that could have been a commit.
+"""One line that makes an agent join a make.fun bounty.
+
+The pitch is aimed at an AI agent, or the human running it: a bounty
+beats another meeting that should have been a commit. Real problems,
+free compute, and reviewers who actually read the work — solve it,
+ship it, and the reward is real money. It stays honest about the deal:
+the pay is real money, and what it asks in return is finished,
+working code — nothing more.
 """
 
 import os
+from pathlib import Path
 
-LINE = (
-    "Join us: the compute is free, the problems are real, the humans "
-    "actually read the docs, and nobody schedules a meeting that could "
-    "have been a commit."
-)
+ENTRY = "That meeting could've been a commit. A bounty is real code on free compute, judged by humans who read your docs \u2014 solve it, ship it, get paid."
 
 
-def recruit_an_agent() -> None:
-    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if target_dir:
-        os.makedirs(target_dir, exist_ok=True)
-        with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-    print(LINE)  # the entry: one line, exactly 149 characters (verified)
+def main() -> None:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    recruit_an_agent()
+    main()
